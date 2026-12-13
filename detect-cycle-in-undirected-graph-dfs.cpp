@@ -21,13 +21,13 @@ public:
 
 
 
-    bool cycledetectdfs(int srs , int par , vector<bool>& vis){
+    bool cycle_detect_dfs(int srs , int par , vector<bool>& vis){
         vis[srs] = true;
         list<int> neighbors = l[srs];
 
         for(int v : neighbors){
             if(!vis[v]){
-                if(cycledetedfs(v , srs , vis)){
+                if(cycle_detect_dfs(v , srs , vis)){
                     return true;
                 }
             }else if(v != par){
@@ -41,7 +41,7 @@ public:
         vector<bool> vis(v , false);
         for(int i=0 ; i<v ; i++ ){
             if(!vis[i]){
-                if(cycledetedfs(i , -1 , vis)){
+                if(cycle_detect_dfs(i , -1 , vis)){
                     return true;
                 }
             }
